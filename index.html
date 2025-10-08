@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contagem regressiva para 12 de Outubro de 2025</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1720;
+      --accent:#7bd389;
+      --muted:#98a0aa;
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#e6eef6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      flex-direction:column;
+      text-align:center;
+    }
+    h1{font-size:1.8rem;margin-bottom:10px}
+    p{color:var(--muted)}
+    .countdown{display:flex;gap:15px;margin-top:20px}
+    .box{background:#111;padding:15px 20px;border-radius:10px}
+    .value{font-size:2rem;font-weight:bold;color:var(--accent)}
+    .label{font-size:0.8rem;color:var(--muted)}
+    .arrived{font-size:2rem;color:var(--accent);display:none;margin-top:20px}
+  </style>
+</head>
+<body>
+  <h1>Contagem regressiva para 12 de Outubro de 2025</h1>
+  <p>Faltam poucos momentos para o grande dia!</p>
+  <div id="countdown" class="countdown">
+    <div class="box"><div id="days" class="value">--</div><div class="label">Dias</div></div>
+    <div class="box"><div id="hours" class="value">--</div><div class="label">Horas</div></div>
+    <div class="box"><div id="minutes" class="value">--</div><div class="label">Minutos</div></div>
+    <div class="box"><div id="seconds" class="value">--</div><div class="label">Segundos</div></div>
+  </div>
+  <div id="arrived" class="arrived">Chegou o dia!</div>
+
+  <script>
+    const target = new Date("2025-10-12T00:00:00-03:00").getTime();
+    const countdown = document.getElementById("countdown");
+    const arrived = document.getElementById("arrived");
+
+    function update() {
+      const now = Date.now();
+      const diff = target - now;
+      if (diff <= 0) {
+        countdown.style.display = "none";
+        arrived.style.display = "block";
+        clearInterval(timer);
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("days").textContent = d;
+      document.getElementById("hours").textContent = h.toString().padStart(2, "0");
+      document.getElementById("minutes").textContent = m.toString().padStart(2, "0");
+      document.getElementById("seconds").textContent = s.toString().padStart(2, "0");
+    }
+    const timer = setInterval(update, 1000);
+    update();
+  </script>
+</body>
+</html>
